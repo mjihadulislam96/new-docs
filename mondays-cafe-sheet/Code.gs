@@ -44,7 +44,14 @@ function onOpen() {
 
 /** Creates the tabs. Safe to run again: it never clears a tab that exists. */
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let ss = book_(), madeNew = false;
+  if (!ss) { /* a project that is not attached to a Sheet makes its own, once */
+    ss = SpreadsheetApp.create('Mondays Cafe');
+    PropertiesService.getScriptProperties().setProperty('sheetId', ss.getId());
+    madeNew = true;
+  }
+  book_cache_ = ss;
+  const blank = madeNew ? ss.getSheets()[0] : null;
   [['Orders', ORDER_COLS], ['Items sold', ITEM_COLS], ['Menu', MENU_COLS], ['Settings', ['Setting', 'Value']]].forEach(function (t) {
     const sh = ss.getSheetByName(t[0]);
     if (sh && sh.getRange(1, 1, 1, t[1].length).getValues()[0].join('|') !== t[1].join('|')) {
@@ -83,6 +90,7 @@ function setup() {
     sh.getRange('A1:L2').setFontWeight('bold');
     sh.setFrozenRows(2);
   }
+  if (blank) ss.deleteSheet(blank);
   secret_();
   changed_();
   CacheService.getScriptCache().remove('tok');
@@ -361,8 +369,21 @@ function saveSettings_(a) {
 
 function ok_(data) { return JSON.stringify({ ok: true, data: data }); }
 function fail_(message, code) { const e = new Error(message); e.forUser = true; e.code = code || ''; throw e; }
+/** The Sheet this project is attached to, or the one setup() made. Null before setup. */
+let book_cache_ = null;
+function book_() {
+  if (book_cache_) return book_cache_;
+  book_cache_ = SpreadsheetApp.getActiveSpreadsheet();
+  if (!book_cache_) {
+    const id = PropertiesService.getScriptProperties().getProperty('sheetId');
+    if (id) book_cache_ = SpreadsheetApp.openById(id);
+  }
+  return book_cache_;
+}
 function tab_(name) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  const ss = book_();
+  if (!ss) fail_('The owner needs to run setup first.');
+  const sh = ss.getSheetByName(name);
   if (!sh) fail_('The "' + name + '" tab is missing. The owner needs to run setup in the Google Sheet.');
   return sh;
 }
