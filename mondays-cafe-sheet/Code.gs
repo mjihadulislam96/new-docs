@@ -38,10 +38,6 @@ const FIRST_MENU = [
 
 /* ---------------- run by the owner ---------------- */
 
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Mondays Cafe').addItem('Set up tabs', 'setup').addToUi();
-}
-
 /** Creates the tabs. Safe to run again: it never clears a tab that exists. */
 function setup() {
   let ss = book_(), madeNew = false;
@@ -94,6 +90,11 @@ function setup() {
   secret_();
   changed_();
   CacheService.getScriptCache().remove('tok');
+  console.log('Setup finished. Your Google Sheet: ' + ss.getUrl() + '  The PIN is in its Settings tab.');
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Mondays Cafe').addItem('Set up tabs', 'setup').addToUi();
 }
 
 /** Tells open apps when the owner edits the Sheet by hand. */

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mondays Cafe phone setup</title>
+<meta name="claude:search" content="A step-by-step phone guide, in maroon and cream, for putting the Mondays Cafe order app on a Google account. It has one Copy button for the app code, tick boxes for each step, and help for common Google warnings. Also a setup guide, install checklist or deployment walkthrough.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF4E8,#170a0f);--card:light-dark(#fff,#24121a);--ink:light-dark(#2A1018,#F6E9D2);--mute:light-dark(#6b4c55,#c7aeb5);--line:light-dark(#e6d6bb,#43262f);--h:light-dark(#7A1230,#f2a0b6);--soft:light-dark(#F3E6CE,#2f1922)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.08;margin:0}
+header{background:#7A1230;color:#F6E9D2;border-bottom:6px solid #F2B544;padding:26px 18px}
+header>div,main{max-width:680px;margin:0 auto}
+h1{font-size:clamp(32px,9vw,46px)}header p{margin:10px 0 0;max-width:34em}
+main{padding:22px 18px 60px}
+h2{font-size:26px;color:var(--h);margin:34px 0 12px}
+main>h2:first-child{margin-top:0}
+label.s{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer}
+label.s input{width:26px;height:26px;margin:0;accent-color:#3F7F78}
+label.s:has(:checked){background:var(--soft)}label.s:has(:checked) span{color:var(--mute)}
+small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+button{font:700 19px "DM Sans",sans-serif;width:100%;min-height:62px;border:0;border-radius:16px;background:#F2B544;color:#2A1018;cursor:pointer;margin:4px 0 12px}
+button.done{background:#3F7F78;color:#fff}
+:focus-visible{outline:3px solid #3F7F78;outline-offset:2px}
+textarea{width:100%;height:120px;font:13px monospace;margin-bottom:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px}
+a{color:var(--h);font-weight:700}
+.help{border-top:2px solid var(--line);padding:12px 0}.help b{display:block}
+</style>
+</head>
+<body>
+<header><div><h1>Put the app on your Google account</h1><p>All on your phone. There is one thing to copy and paste. Tick each step as you go, and come back here for the next one.</p></div></header>
+<main>
+<h2>1. Open Google's code page</h2>
+<label class="s"><input type="checkbox" id="s1"><span>Open <b>Chrome</b> (or Safari on iPhone), not the Google Sheets app.</span></label>
+<label class="s"><input type="checkbox" id="s2"><span>Go to <b>script.google.com</b> and sign in with your Google account.<small>If you see a welcome page, tap <b>Start Scripting</b>. No Google account yet? Make a free one at accounts.google.com first.</small></span></label>
+<label class="s"><input type="checkbox" id="s3"><span>Turn on the computer view of the page.<small><b>Android Chrome:</b> tap ⋮, then <b>Desktop site</b>.<br><b>iPhone Safari:</b> tap the page menu beside the address, then <b>Request Desktop Website</b>. Turning the phone sideways helps.</small></span></label>
+<label class="s"><input type="checkbox" id="s4"><span>Tap <b>New project</b>. A page with a few lines of code opens.</span></label>
+
+<h2>2. Paste the app</h2>
+<button id="copy" type="button">Copy the app code</button>
+<div id="manual" hidden><p>Your browser blocked the button. Press and hold in this box, tap Select all, then Copy.</p><textarea id="box" readonly aria-label="App code"></textarea></div>
+<label class="s"><input type="checkbox" id="s5"><span>Go back to the Google page. Press and hold on the code, tap <b>Select all</b>, then <b>Paste</b>.<small>The old lines (function myFunction…) must be gone. If Select all is missing, delete the old lines first, then paste.</small></span></label>
+<label class="s"><input type="checkbox" id="s6"><span>Tap the <b>Save</b> icon (a small disk) above the code.</span></label>
+
+<h2>3. Run it once</h2>
+<label class="s"><input type="checkbox" id="s7"><span>Above the code, check that the function box says <b>setup</b>, then tap <b>Run</b>.</span></label>
+<label class="s"><input type="checkbox" id="s8"><span>Tap <b>Review permissions</b> and choose your account.</span></label>
+<label class="s"><input type="checkbox" id="s9"><span>If Google says it hasn't verified this app, tap <b>Advanced</b>, then <b>Go to Untitled project (unsafe)</b>.<small>Google shows this for any private script you add yourself. Here the script is the code you just pasted.</small></span></label>
+<label class="s"><input type="checkbox" id="s10"><span>Tick any box shown, then tap <b>Continue</b> or <b>Allow</b>. Wait for <b>Execution completed</b>.<small>Google words the permission as access to all your Sheets. The app only uses the one it makes.</small></span></label>
+
+<h2>4. Get your PIN</h2>
+<label class="s"><input type="checkbox" id="s11"><span>Open the <b>Google Sheets</b> app. There is a new Sheet called <b>Mondays Cafe</b>.</span></label>
+<label class="s"><input type="checkbox" id="s12"><span>Open its <b>Settings</b> tab at the bottom and write down the <b>PIN</b>.</span></label>
+
+<h2>5. Get your link</h2>
+<label class="s"><input type="checkbox" id="s13"><span>Back on the Google code page, tap the blue <b>Deploy</b> button, then <b>New deployment</b>.</span></label>
+<label class="s"><input type="checkbox" id="s14"><span>Tap the <b>gear</b> icon and choose <b>Web app</b>.</span></label>
+<label class="s"><input type="checkbox" id="s15"><span>Execute as: <b>Me</b>. Who has access: <b>Anyone</b>.<small>Not "Anyone with Google account", because then she would have to sign in.</small></span></label>
+<label class="s"><input type="checkbox" id="s16"><span>Tap <b>Deploy</b>, then copy the <b>Web app URL</b>. It ends in <b>/exec</b>.</span></label>
+
+<h2>6. Test and share</h2>
+<label class="s"><input type="checkbox" id="s17"><span>Open the link, enter the PIN and place one test order. Check that it shows in the <b>Orders</b> tab of the Sheet.</span></label>
+<label class="s"><input type="checkbox" id="s18"><span>Send her the <b>link</b> and the <b>PIN</b>. Don't share the Sheet or this page.</span></label>
+
+<h2>If something goes wrong</h2>
+<div class="help"><b>Red error after Run, such as "Syntax error"</b>The paste was not complete or old lines are still there. Clear everything, copy again, paste, save and run.</div>
+<div class="help"><b>The function box does not say setup</b>Save first, then tap the box and choose setup.</div>
+<div class="help"><b>The link asks for a Google login</b>Tap Deploy, Manage deployments, the pencil, and set Who has access to Anyone.</div>
+<div class="help"><b>"Sorry, unable to open the file"</b>Your browser is signed in to more than one Google account. Open the link in a private or incognito tab.</div>
+</main>
+<script type="application/json" id="code">__CODE__</script>
+<script>
+{
+const $=i=>document.getElementById(i),code=JSON.parse($('code').textContent);
+const boxes=[...document.querySelectorAll('.s input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem('mc-steps')||'{}')}catch{}
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.onchange=()=>{saved[b.id]=b.checked;try{localStorage.setItem('mc-steps',JSON.stringify(saved))}catch{}}});
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(code);b.textContent='Copied. Now paste it in Google';b.className='done';setTimeout(()=>{b.textContent='Copy the app code';b.className=''},6000)}
+ catch{$('box').value=code;$('manual').hidden=false;$('box').focus();$('box').select()}};
+}
+</script>
+</body>
+</html>
