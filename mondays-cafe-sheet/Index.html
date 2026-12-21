@@ -415,7 +415,7 @@ $('place').onclick=async()=>{if(!cart.lines.length||placing)return;const c=calc(
  const sent={id:orderId,items:cart.lines.map(l=>({id:l.id,qty:l.qty})),type:cart.type,table:$('table').value,customer:$('cust').value,phone:$('phone').value,note:$('onote').value,
   disc:cart.disc,discAmt:num($('discAmt').value),fee:c.fee,total:c.total,method:cart.pay==='Later'?'':cart.pay,tendered:c.tend,by:$('who').value||''};
  placing=true;$('cart').inert=true;$('tiles').inert=true;renderCart();
- try{const o=await call('placeOrder',sent,60000);placing=false;merge([o]);clearCart();document.body.classList.remove('cartOpen');openOrder(o,true)}
+ try{const o=await call('placeOrder',sent,60000);placing=false;merge([o]);clearCart();document.body.classList.remove('cartOpen');openOrder(o,true);toast('Order saved')}
  catch(e){placing=false;toast(e.net?'No reply from the Sheet. Tap Place order again, it will not be doubled.':e.message);if(e.code==='PRICE')sync(true)}
  $('cart').inert=false;$('tiles').inert=false;renderView()};
 
