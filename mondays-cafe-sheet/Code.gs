@@ -30,10 +30,10 @@ const SETTINGS = [
   ['Staff names', '']
 ];
 const FIRST_MENU = [
-  ['Chicken Biryani', 'Rice meals', 210, '', ''],
-  ['Beef Biryani', 'Rice meals', 270, '', ''],
-  ['Animal Fries', 'Snacks', 169, '', '500 g'],
-  ['Falafel', 'Wraps', 149, '', ''],
+  ['Chicken Biryani', 'Food', 210, '', ''],
+  ['Beef Biryani', 'Food', 270, '', ''],
+  ['Animal Fries', 'Food', 169, '', '500 g'],
+  ['Falafel', 'Food', 149, '', ''],
   ['Hot Americano', 'Coffee', 99, '', '12 oz'],
   ['Iced Americano', 'Coffee', 95, '', '16 oz'],
   ['Hot Cafe Latte', 'Coffee', 105, '', '12 oz'],
