@@ -9,4 +9,4 @@ one = code.replace(old, 'HtmlService.createHtmlOutput(PAGE_)') + '\n/* The app s
 (here / 'phone-setup' / 'OneFile.gs').write_text(one, encoding='utf-8')
 guide = (here / 'phone-setup' / 'guide.template.html').read_text(encoding='utf-8')
 assert guide.count('__CODE__') == 1
-(here / 'phone-setup' / 'guide.html').write_text(guide.replace('__CODE__', json.dumps(one, ensure_ascii=False).replace('<', '\\u003c')), encoding='utf-8')
+(here / 'phone-setup' / 'Mondays-Cafe-setup.html').write_text(guide.replace('__CODE__', json.dumps(one, ensure_ascii=False).replace('<', '\\u003c')), encoding='utf-8')
